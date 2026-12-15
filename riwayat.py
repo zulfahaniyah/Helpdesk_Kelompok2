@@ -7,6 +7,9 @@ Data riwayat hanya ada di memori dan hilang saat program ditutup.
  
 from datetime import datetime
  
+from tampilan import garis
+
+ 
  
 class Node:
 
@@ -63,3 +66,35 @@ def catat_riwayat(aksi, kode, nama, nilai_lama, nilai_baru):
     }
     daftar_riwayat.insert_akhir(riwayat)
     print("Riwayat tercatat.")
+
+# ---------------------------------------------------------------- tampilan tabel
+def cetak_header():
+    print(f"{'No':<3} {'Waktu':<19} {'Aksi':<12} {'Kode':<15} "
+          f"{'Nama Pelapor':<16} {'Nilai Lama':<24} Nilai Baru")
+    print("-" * 118)
+ 
+ 
+def cetak_baris(r):
+    print(f"{r['no_urut']:<3} {r['waktu']:<19} {r['aksi']:<12} {r['kode_tiket']:<15} "
+          f"{r['nama_pelapor'][:16]:<16} {r['nilai_lama'][:24]:<24} {r['nilai_baru']}")
+ 
+ 
+# ---------------------------------------------------------------- R2
+def tampilkan_riwayat():
+    """Tampilkan seluruh riwayat dari yang paling lama ke paling baru."""
+    garis("RIWAYAT PENANGANAN TIKET")
+    if daftar_riwayat.kosong():
+        print("Belum ada riwayat.")
+        return
+    cetak_header()
+    tambah = ubah = hapus = total = 0
+    for r in daftar_riwayat.telusuri():
+        cetak_baris(r)
+        total += 1
+        if r["aksi"] == "TAMBAH":
+            tambah += 1
+        elif r["aksi"] == "UBAH_STATUS":
+            ubah += 1
+        elif r["aksi"] == "HAPUS":
+            hapus += 1
+    print(f"\nRingkasan: TAMBAH {tambah} | UBAH_STATUS {ubah} | HAPUS {hapus} | Total {total}")
