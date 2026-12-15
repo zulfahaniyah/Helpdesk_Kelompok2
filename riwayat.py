@@ -5,7 +5,11 @@ node baru di akhir linked list. Satu node menyimpan satu dictionary riwayat.
 Data riwayat hanya ada di memori dan hilang saat program ditutup.
 """
  
+from datetime import datetime
+ 
+ 
 class Node:
+
     """Satu simpul linked list: menyimpan satu catatan riwayat (dict)."""
  
     def __init__(self, data):
@@ -44,3 +48,18 @@ class RiwayatLinkedList:
  
  
 daftar_riwayat = RiwayatLinkedList()
+
+# ---------------------------------------------------------------- R1
+def catat_riwayat(aksi, kode, nama, nilai_lama, nilai_baru):
+    """Catat satu riwayat di akhir linked list. Dipanggil dari fitur Tahap 1."""
+    riwayat = {
+        "no_urut": daftar_riwayat.jumlah + 1,
+        "aksi": aksi,
+        "kode_tiket": kode,
+        "nama_pelapor": nama,
+        "nilai_lama": nilai_lama,
+        "nilai_baru": nilai_baru,
+        "waktu": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+    }
+    daftar_riwayat.insert_akhir(riwayat)
+    print("Riwayat tercatat.")

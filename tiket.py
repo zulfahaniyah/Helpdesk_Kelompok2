@@ -2,7 +2,8 @@
 
 from datetime import datetime
 
-from data_faq import KATEGORI_TIKET
+from data_faq import KATEGORI_TIKET, STATUS
+from riwayat import catat_riwayat
 from storage import buat_id, muat_tiket, simpan_tiket
 from tampilan import garis
 
@@ -48,6 +49,8 @@ def buat_tiket(deskripsi_awal=""):
     simpan_tiket(tiket)
     print(f"\nTiket berhasil dibuat! ID tiket kamu: {baru['id']}")
     print("Simpan ID ini untuk mengecek status tiket.")
+    catat_riwayat("TAMBAH", baru["id"], baru["nama"], "-", baru["kategori"])
+
 
 
 def cetak_tiket(t):
@@ -89,5 +92,29 @@ def hapus_tiket(daftar, t):
         print("Penghapusan dibatalkan.")
         return False
     daftar.remove(t)
+    daftar.remove(t)
     print("Tiket berhasil dihapus.")
+    catat_riwayat("HAPUS", t["id"], t["nama"], t["kategori"], "-")
+    return True
+
+def terapkan_status(t, status_baru):
+    """Ubah status tiket dan catat riwayatnya. Satu-satunya tempat status berubah."""
+    lama = t["status"]
+    t["status"] = status_baru
+    catat_riwayat("UBAH_STATUS", t["id"], t["nama"], lama, status_baru)
+ 
+ 
+def ubah_status_tiket(t):
+    """Majukan status satu tahap (Open -> Diproses -> Selesai), dengan konfirmasi."""
+    posisi = STATUS.index(t["status"])
+    if posisi == len(STATUS) - 1:
+        print("Tiket sudah Selesai, status tidak dapat diubah lagi.")
+        return False
+    berikutnya = STATUS[posisi + 1]
+    yakin = input(f"Ubah status dari {t['status']} menjadi {berikutnya}? (y/n): ").strip().lower()
+    if yakin != "y":
+        print("Perubahan status dibatalkan.")
+        return False
+    print(f"Status tiket menjadi {berikutnya}.")
+    terapkan_status(t, berikutnya)
     return True
