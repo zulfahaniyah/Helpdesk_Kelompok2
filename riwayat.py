@@ -98,3 +98,23 @@ def tampilkan_riwayat():
         elif r["aksi"] == "HAPUS":
             hapus += 1
     print(f"\nRingkasan: TAMBAH {tambah} | UBAH_STATUS {ubah} | HAPUS {hapus} | Total {total}")
+
+# ---------------------------------------------------------------- R3
+def riwayat_per_tiket():
+    """Tampilkan seluruh jejak penanganan satu tiket berdasarkan kode tiket."""
+    garis("RIWAYAT PER TIKET")
+    kode = input("Masukkan kode tiket: ").strip()
+    if not kode:
+        print("Kode tiket tidak boleh kosong.")
+        return
+    cocok = 0
+    for r in daftar_riwayat.telusuri():
+        if r["kode_tiket"].upper() == kode.upper():
+            if cocok == 0:
+                cetak_header()
+            cetak_baris(r)
+            cocok += 1
+    if cocok == 0:
+        print(f"Tidak ada riwayat untuk tiket dengan kode '{kode}'.")
+    else:
+        print(f"\nMenampilkan {cocok} riwayat untuk tiket {kode}.")
