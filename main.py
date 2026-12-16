@@ -1,6 +1,6 @@
 from chatbot import chatbot
 from faq import tampilkan_faq
-from riwayat import tampilkan_riwayat
+from riwayat import riwayat_per_tiket, riwayat_terbaru, tampilkan_riwayat
 from staf import mode_staf
 from tampilan import garis, tanya_kembali_menu
 from tiket import buat_tiket, cek_status
@@ -14,6 +14,8 @@ def main():
         "4": ("Cek Status Tiket", cek_status),
         "5": ("Mode Staf Kampus", mode_staf),
         "6": ("Tampilkan Riwayat", tampilkan_riwayat),
+        "7": ("Riwayat per Tiket", riwayat_per_tiket),
+        "8": ("Riwayat Terbaru", riwayat_terbaru),
     }
     while True:
         garis("HELPDESK KAMPUS")
