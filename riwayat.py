@@ -1,4 +1,4 @@
-"""Riwayat penanganan tiket (Tahap 2, langkah 1: Singly Linked List).
+"""Riwayat penanganan tiket (Tahap 2: Doubly Linked List dengan tail).
  
 Setiap aksi yang berhasil (TAMBAH, UBAH_STATUS, HAPUS) dicatat sebagai satu
 node baru di akhir linked list. Satu node menyimpan satu dictionary riwayat.
@@ -17,30 +17,34 @@ class Node:
  
     def __init__(self, data):
         self.data = data
+        self.prev = None
         self.next = None
  
  
 class RiwayatLinkedList:
-    """Singly Linked List buatan sendiri (hanya punya head)."""
+    """Doubly Linked List buatan sendiri (punya head dan tail)."""
  
     def __init__(self):
         self.head = None
+        self.tail = None
         self.jumlah = 0
+
  
     def kosong(self):
         return self.head is None
  
     def insert_akhir(self, data):
-        """Tambah node di akhir. Harus berjalan dari head sampai ujung: O(n)."""
+        """Tambah node di akhir lewat pointer tail, tanpa menelusuri list: O(1)."""
         baru = Node(data)
         if self.head is None:
             self.head = baru
+            self.tail = baru
         else:
-            saat_ini = self.head
-            while saat_ini.next is not None:
-                saat_ini = saat_ini.next
-            saat_ini.next = baru
+            baru.prev = self.tail
+            self.tail.next = baru
+            self.tail = baru
         self.jumlah += 1
+
  
     def telusuri(self):
         """Traversal dari head ke ujung, menghasilkan data tiap node (lama ke baru)."""
@@ -48,6 +52,14 @@ class RiwayatLinkedList:
         while saat_ini is not None:
             yield saat_ini.data
             saat_ini = saat_ini.next
+ 
+    def telusuri_mundur(self):
+        """Traversal dari tail mundur lewat prev, menghasilkan data baru ke lama."""
+        saat_ini = self.tail
+        while saat_ini is not None:
+            yield saat_ini.data
+            saat_ini = saat_ini.prev
+
  
  
 daftar_riwayat = RiwayatLinkedList()
@@ -118,3 +130,23 @@ def riwayat_per_tiket():
         print(f"Tidak ada riwayat untuk tiket dengan kode '{kode}'.")
     else:
         print(f"\nMenampilkan {cocok} riwayat untuk tiket {kode}.")
+# ---------------------------------------------------------------- R4
+def riwayat_terbaru():
+    """Tampilkan N riwayat terakhir, dari yang paling baru ke yang lebih lama."""
+    garis("RIWAYAT TERBARU")
+    if daftar_riwayat.kosong():
+        print("Belum ada riwayat.")
+        return
+    teks = input("Jumlah riwayat yang ingin ditampilkan (N): ").strip()
+    if not teks.isdecimal() or int(teks) < 1:
+        print("N harus berupa angka bulat lebih dari 0.")
+        return
+    n = int(teks)
+    cetak_header()
+    ditampilkan = 0
+    for r in daftar_riwayat.telusuri_mundur():   # mulai dari tail, mundur lewat prev
+        cetak_baris(r)
+        ditampilkan += 1
+        if ditampilkan == n:                      # berhenti setelah N catatan
+            break
+    print(f"\nMenampilkan {ditampilkan} riwayat terbaru.")
