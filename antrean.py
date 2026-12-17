@@ -174,3 +174,23 @@ def catat_laporan_berikutnya():
     catat_riwayat("TAMBAH_ANTREAN", kode, nama, "-",
                   f"{tiket['kategori']}; {tiket['prioritas']}")
     kosongkan_undo()                               # pencatatan adalah titik final
+# ---------------------------------------------------------------- Q5
+def lihat_antrean():
+    """Tampilkan seluruh antrean per prioritas (Tinggi ke Rendah), tanpa mengubahnya."""
+    garis("ANTREAN LAPORAN")
+    berikutnya = prioritas_berikutnya()
+    if berikutnya is None:
+        print("Belum ada laporan dalam antrean.")
+        return
+    for p in URUTAN_PRIORITAS:
+        antrean = antrean_laporan[p]
+        if antrean.is_empty():
+            continue
+        print(f"\nAntrean prioritas {p} ({antrean.size()} laporan)")
+        print(f"{'Posisi':<7} {'No. Laporan':<12} {'Nama Pelapor':<20} Jenis Masalah")
+        print("-" * 64)
+        for posisi, l in enumerate(antrean.to_list(), 1):
+            print(f"{posisi:<7} {l['no_laporan']:<12} {l['nama_pelapor'][:20]:<20} {l['jenis_masalah']}")
+    depan = antrean_laporan[berikutnya].front()
+    print(f"\nBerikutnya: no. laporan {depan['no_laporan']} dari {depan['nama_pelapor']} "
+          f"(prioritas {berikutnya}).")
