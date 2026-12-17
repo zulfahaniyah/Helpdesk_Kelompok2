@@ -37,3 +37,11 @@ class Stack:
  
  
 stack_undo = Stack()
+
+# ---------------------------------------------------------------- U2
+def rekam_undo(aksi, kode, data_pulih, posisi=None):
+    """Rekam satu aksi yang berhasil. Satu-satunya tempat push ke stack_undo."""
+    entri = {"aksi": aksi, "kode_tiket": kode, "data_pulih": data_pulih}
+    if posisi is not None:
+        entri["posisi"] = posisi
+    stack_undo.push(entri)

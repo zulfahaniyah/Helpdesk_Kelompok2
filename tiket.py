@@ -1,11 +1,13 @@
 """Fitur tiket: membuat tiket, mencetak detail, dan cek status."""
 
+import copy
 from datetime import datetime
-
 from data_faq import KATEGORI_TIKET, STATUS
+from inti import hapus_inti, tambah_inti, ubah_status_inti
 from riwayat import catat_riwayat
 from storage import buat_id, muat_tiket, simpan_tiket
 from tampilan import garis
+from undo import rekam_undo
 
 
 def buat_tiket(deskripsi_awal=""):
@@ -45,11 +47,12 @@ def buat_tiket(deskripsi_awal=""):
         "dibuat": datetime.now().strftime("%Y-%m-%d %H:%M"),
         "balasan": [],
     }
-    tiket.append(baru)
+    tambah_inti(tiket, baru)
     simpan_tiket(tiket)
     print(f"\nTiket berhasil dibuat! ID tiket kamu: {baru['id']}")
     print("Simpan ID ini untuk mengecek status tiket.")
     catat_riwayat("TAMBAH", baru["id"], baru["nama"], "-", baru["kategori"])
+    rekam_undo("TAMBAH", baru["id"], "-")
 
 
 
@@ -92,16 +95,19 @@ def hapus_tiket(daftar, t):
         print("Penghapusan dibatalkan.")
         return False
     daftar.remove(t)
-    daftar.remove(t)
+    salinan = copy.deepcopy(t)
+    posisi = hapus_inti(daftar, t)
     print("Tiket berhasil dihapus.")
     catat_riwayat("HAPUS", t["id"], t["nama"], t["kategori"], "-")
+    rekam_undo("HAPUS", t["id"], salinan, posisi)
     return True
 
 def terapkan_status(t, status_baru):
-    """Ubah status tiket dan catat riwayatnya. Satu-satunya tempat status berubah."""
+    """Ubah status tiket, catat riwayat, dan rekam undo. Satu-satunya tempat status berubah."""
     lama = t["status"]
-    t["status"] = status_baru
+    ubah_status_inti(t, status_baru)
     catat_riwayat("UBAH_STATUS", t["id"], t["nama"], lama, status_baru)
+    rekam_undo("UBAH_STATUS", t["id"], lama)
  
  
 def ubah_status_tiket(t):
