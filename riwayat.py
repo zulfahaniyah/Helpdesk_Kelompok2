@@ -63,7 +63,6 @@ class RiwayatLinkedList:
  
  
 daftar_riwayat = RiwayatLinkedList()
-
 # ---------------------------------------------------------------- R1
 def catat_riwayat(aksi, kode, nama, nilai_lama, nilai_baru):
     """Catat satu riwayat di akhir linked list. Dipanggil dari fitur Tahap 1."""
