@@ -2,7 +2,7 @@
 
 import copy
 from datetime import datetime
-from data_faq import KATEGORI_TIKET, STATUS
+from data_faq import KATEGORI_TIKET, PRIORITAS, STATUS
 from inti import hapus_inti, tambah_inti, ubah_status_inti
 from riwayat import catat_riwayat
 from storage import buat_id, muat_tiket, simpan_tiket
@@ -10,6 +10,25 @@ from tampilan import garis
 from undo import rekam_undo
 
 
+def cari_kategori(teks):
+    """Kembalikan nama kategori dari angka atau nama (huruf besar/kecil bebas). None jika tidak valid."""
+    teks = teks.strip()
+    if teks.isdecimal() and 1 <= int(teks) <= len(KATEGORI_TIKET):
+        return KATEGORI_TIKET[int(teks) - 1]
+    for k in KATEGORI_TIKET:
+        if k.lower() == teks.lower():
+            return k
+    return None
+ 
+ 
+def cari_prioritas(teks):
+    """Kembalikan nama prioritas (Rendah/Sedang/Tinggi) dengan huruf kapital di awal. None jika tidak valid."""
+    for p in PRIORITAS:
+        if p.lower() == teks.strip().lower():
+            return p
+    return None
+ 
+ 
 def buat_tiket(deskripsi_awal=""):
     garis("BUAT TIKET LAYANAN")
     nama = input("Nama lengkap          : ").strip()
@@ -20,9 +39,7 @@ def buat_tiket(deskripsi_awal=""):
     for i, k in enumerate(KATEGORI_TIKET, 1):
         print(f"{i}. {k}")
     pilih = input("Kategori (angka): ").strip()
-    kategori = (KATEGORI_TIKET[int(pilih) - 1]
-                if pilih.isdigit() and 1 <= int(pilih) <= len(KATEGORI_TIKET)
-                else "Lainnya")
+    kategori = cari_kategori(pilih) or "Lainnya"
 
     if deskripsi_awal:
         print(f"Keluhan              : {deskripsi_awal}")
@@ -62,7 +79,8 @@ def cetak_tiket(t):
     print(f"Prodi    : {t['prodi'] or '-'}")
     print(f"Email    : {t['email']}")
     print(f"Kategori : {t['kategori']}")
-    print(f"Status   : {t['status']}")
+    if t.get("prioritas"):
+        print(f"Prioritas: {t['prioritas']}")
     print(f"Dibuat   : {t['dibuat']}")
     print(f"Keluhan  : {t['deskripsi']}")
     if t["balasan"]:

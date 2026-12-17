@@ -59,4 +59,5 @@ FAQ = {
 
 KATEGORI_TIKET = ["Akademik", "Keuangan", "Beasiswa",
                   "Perpustakaan & Fasilitas", "Akun & Layanan Digital", "Lainnya"]
-STATUS = ["Open", "Diproses", "Selesai"]        
+STATUS = ["Open", "Diproses", "Selesai"]
+PRIORITAS = ["Rendah", "Sedang", "Tinggi"]       
