@@ -88,7 +88,14 @@ def undo_terakhir():
         simpan_tiket(daftar)
         print(f"Undo berhasil: status tiket {kode} dikembalikan dari {sekarang} menjadi {lama}.")
         catat_riwayat("UNDO", kode, tiket["nama"], sekarang, lama, "UBAH_STATUS")
-        # ---------------------------------------------------------------- U5
+        # ---------------------------------------------------------------- Q4
+def kosongkan_undo():
+    """Kosongkan stack undo dengan pop berulang (dipanggil setelah laporan dicatat jadi tiket)."""
+    while not stack_undo.is_empty():
+        stack_undo.pop()
+ 
+ 
+# ---------------------------------------------------------------- U5
 def lihat_aksi_terakhir():
     """Tampilkan jumlah aksi yang bisa dibatalkan dan aksi teratas (tanpa membatalkan)."""
     garis("LIHAT AKSI TERAKHIR")
