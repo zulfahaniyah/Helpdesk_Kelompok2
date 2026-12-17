@@ -1,6 +1,6 @@
 """Riwayat penanganan tiket (Tahap 2: Doubly Linked List dengan tail).
  
-Setiap aksi yang berhasil (TAMBAH, UBAH_STATUS, HAPUS, dan UNDO sejak Tahap 3) dicatat sebagai satu
+Setiap aksi yang berhasil (TAMBAH, UBAH_STATUS, HAPUS, UNDO sejak Tahap 3, dan TAMBAH_ANTREAN sejak Tahap 4) dicatat sebagai satu
 node baru di akhir linked list. Satu node menyimpan satu dictionary riwayat.
 Data riwayat hanya ada di memori dan hilang saat program ditutup.
 """
@@ -104,19 +104,22 @@ def tampilkan_riwayat():
         print("Belum ada riwayat.")
         return
     cetak_header()
-    tambah = ubah = hapus = undo = total = 0
+    tambah = antre = ubah = hapus = undo = total = 0
     for r in daftar_riwayat.telusuri():
         cetak_baris(r)
         total += 1
         if r["aksi"] == "TAMBAH":
             tambah += 1
+        elif r["aksi"] == "TAMBAH_ANTREAN":
+            antre += 1
         elif r["aksi"] == "UBAH_STATUS":
             ubah += 1
         elif r["aksi"] == "HAPUS":
             hapus += 1
         elif r["aksi"] == "UNDO":
             undo += 1
-    print(f"\nRingkasan: TAMBAH {tambah} | UBAH_STATUS {ubah} | HAPUS {hapus} | UNDO {undo} | Total {total}")
+    print(f"\nRingkasan: TAMBAH {tambah} | TAMBAH_ANTREAN {antre} | UBAH_STATUS {ubah} | "
+          f"HAPUS {hapus} | UNDO {undo} | Total {total}")
 
 # ---------------------------------------------------------------- R3
 def riwayat_per_tiket():
