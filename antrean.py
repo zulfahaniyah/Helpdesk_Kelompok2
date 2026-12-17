@@ -7,10 +7,15 @@ ditutup.
 """
  
 from collections import deque
+from datetime import datetime
  
-from data_faq import KATEGORI_TIKET, PRIORITAS
+from data_faq import KATEGORI_TIKET, PRIORITAS, STATUS
+from inti import cari_indeks, tambah_inti
+from riwayat import catat_riwayat
+from storage import buat_id, muat_tiket, simpan_tiket
 from tampilan import garis
 from tiket import cari_kategori, cari_prioritas
+from undo import kosongkan_undo
 
  
  
@@ -101,3 +106,71 @@ def laporkan_masalah():
     posisi = antrean_laporan[prioritas].size()
     print(f"Laporan dari {nama} masuk antrean (no. laporan {nomor_laporan_terakhir}, "
           f"prioritas {prioritas}, posisi {posisi} di antrean {prioritas}).")
+
+# ---------------------------------------------------------------- Q3 + Q4
+def catat_laporan_berikutnya():
+    """Catat laporan berikutnya menjadi tiket, urut prioritas lalu FIFO."""
+    garis("CATAT LAPORAN BERIKUTNYA")
+    prioritas = prioritas_berikutnya()
+    if prioritas is None:
+        print("Tidak ada laporan dalam antrean.")
+        return
+    antrean = antrean_laporan[prioritas]
+    laporan = antrean.front()                      # hanya dilihat, belum dikeluarkan
+    nama = laporan["nama_pelapor"]
+    print(f"No. laporan   : {laporan['no_laporan']}")
+    print(f"Nama pelapor  : {nama}")
+    print(f"Jenis masalah : {laporan['jenis_masalah']}")
+    print(f"Prioritas     : {laporan['prioritas']}")
+    print(f"Deskripsi     : {laporan['deskripsi']}")
+ 
+    while True:
+        pilihan = input("\nCatat sebagai tiket? (y = catat, t = laporan dibatalkan, "
+                        "n = kembali): ").strip().lower()
+        if pilihan in ("y", "t", "n"):
+            break
+        print("Pilihan hanya y, t, atau n.")
+ 
+    if pilihan == "n":
+        print(f"Proses dibatalkan. Laporan dari {nama} tetap menjadi yang berikutnya.")
+        return
+    if pilihan == "t":
+        antrean.dequeue()                          # hanya mengeluarkan laporan terdepan
+        print(f"Laporan dari {nama} dikeluarkan dari antrean (dibatalkan).")
+        return
+ 
+    # pilihan y: validasi kode DULU, dequeue() baru setelah kode lolos
+    daftar = muat_tiket()
+    print(f"Contoh format kode: {buat_id()}")
+    while True:
+        kode = input("Kode tiket baru (ketik 'batal' untuk kembali): ").strip()
+        if kode.lower() == "batal":
+            print(f"Proses dibatalkan. Laporan dari {nama} tetap menjadi yang berikutnya.")
+            return
+        if not kode:
+            print("Kode tiket tidak boleh kosong.")
+        elif cari_indeks(daftar, kode) != -1:
+            print(f"Kode tiket {kode} sudah dipakai. Masukkan kode lain.")
+        else:
+            break
+ 
+    antrean.dequeue()                              # semua validasi lolos
+    tiket = {
+        "id": kode,
+        "nama": nama,
+        "nim": "-",
+        "prodi": "-",
+        "email": "-",
+        "kategori": laporan["jenis_masalah"],
+        "prioritas": laporan["prioritas"],
+        "deskripsi": laporan["deskripsi"],
+        "status": STATUS[0],
+        "dibuat": datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "balasan": [],
+    }
+    tambah_inti(daftar, tiket)                     # fungsi inti: tanpa undo dan tanpa riwayat TAMBAH
+    simpan_tiket(daftar)
+    print(f"Laporan dari {nama} dicatat sebagai tiket {kode} berstatus {STATUS[0]}.")
+    catat_riwayat("TAMBAH_ANTREAN", kode, nama, "-",
+                  f"{tiket['kategori']}; {tiket['prioritas']}")
+    kosongkan_undo()                               # pencatatan adalah titik final
