@@ -1,9 +1,11 @@
+from antrean import catat_laporan_berikutnya, laporkan_masalah, lihat_antrean
 from chatbot import chatbot
 from faq import tampilkan_faq
 from riwayat import riwayat_per_tiket, riwayat_terbaru, tampilkan_riwayat
 from staf import mode_staf
 from tampilan import garis, tanya_kembali_menu
 from tiket import buat_tiket, cek_status
+from undo import lihat_aksi_terakhir, undo_terakhir
 
 
 def main():
@@ -16,6 +18,9 @@ def main():
         "6": ("Tampilkan Riwayat", tampilkan_riwayat),
         "7": ("Riwayat per Tiket", riwayat_per_tiket),
         "8": ("Riwayat Terbaru", riwayat_terbaru),
+        "9": ("Undo Aksi Terakhir", undo_terakhir),
+        "10": ("Lihat Aksi Terakhir", lihat_aksi_terakhir),
+
     }
     while True:
         garis("HELPDESK KAMPUS")
