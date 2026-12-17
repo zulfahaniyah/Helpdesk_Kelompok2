@@ -6,6 +6,12 @@ sebagai satu dictionary lalu di-push ke stack. Undo mengambil entri paling atas
 ditutup.
 """
  
+from inti import buang_inti, cari_indeks, sisip_inti, ubah_status_inti
+from riwayat import catat_riwayat
+from storage import muat_tiket, simpan_tiket
+from tampilan import garis
+
+ 
  
 # ---------------------------------------------------------------- U1
 class Stack:
@@ -45,3 +51,40 @@ def rekam_undo(aksi, kode, data_pulih, posisi=None):
     if posisi is not None:
         entri["posisi"] = posisi
     stack_undo.push(entri)
+# ---------------------------------------------------------------- U3 + U4
+def undo_terakhir():
+    """Batalkan aksi teratas di stack, lalu catat UNDO di riwayat."""
+    garis("UNDO AKSI TERAKHIR")
+    if stack_undo.is_empty():
+        print("Tidak ada aksi yang bisa dibatalkan.")
+        return
+    entri = stack_undo.pop()
+    aksi, kode = entri["aksi"], entri["kode_tiket"]
+    daftar = muat_tiket()
+ 
+    if aksi == "HAPUS":
+        tiket = entri["data_pulih"]
+        sisip_inti(daftar, entri["posisi"], tiket)
+        simpan_tiket(daftar)
+        print(f"Undo berhasil: tiket {kode} dari {tiket['nama']} dikembalikan ke sistem.")
+        catat_riwayat("UNDO", kode, tiket["nama"], "-", tiket["kategori"], "HAPUS")
+        return
+ 
+    indeks = cari_indeks(daftar, kode)
+    if indeks == -1:
+        print(f"Undo gagal: tiket {kode} tidak ditemukan di data.")
+        return
+    tiket = daftar[indeks]
+ 
+    if aksi == "TAMBAH":
+        buang_inti(daftar, kode)
+        simpan_tiket(daftar)
+        print(f"Undo berhasil: pencatatan tiket {kode} dari {tiket['nama']} dibatalkan.")
+        catat_riwayat("UNDO", kode, tiket["nama"], tiket["kategori"], "-", "TAMBAH")
+    elif aksi == "UBAH_STATUS":
+        sekarang = tiket["status"]
+        lama = entri["data_pulih"]
+        ubah_status_inti(tiket, lama)
+        simpan_tiket(daftar)
+        print(f"Undo berhasil: status tiket {kode} dikembalikan dari {sekarang} menjadi {lama}.")
+        catat_riwayat("UNDO", kode, tiket["nama"], sekarang, lama, "UBAH_STATUS")
