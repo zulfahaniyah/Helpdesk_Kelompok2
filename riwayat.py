@@ -1,6 +1,6 @@
 """Riwayat penanganan tiket (Tahap 2: Doubly Linked List dengan tail).
  
-Setiap aksi yang berhasil (TAMBAH, UBAH_STATUS, HAPUS) dicatat sebagai satu
+Setiap aksi yang berhasil (TAMBAH, UBAH_STATUS, HAPUS, dan UNDO sejak Tahap 3) dicatat sebagai satu
 node baru di akhir linked list. Satu node menyimpan satu dictionary riwayat.
 Data riwayat hanya ada di memori dan hilang saat program ditutup.
 """
@@ -63,9 +63,11 @@ class RiwayatLinkedList:
  
  
 daftar_riwayat = RiwayatLinkedList()
+
 # ---------------------------------------------------------------- R1
-def catat_riwayat(aksi, kode, nama, nilai_lama, nilai_baru):
-    """Catat satu riwayat di akhir linked list. Dipanggil dari fitur Tahap 1."""
+def catat_riwayat(aksi, kode, nama, nilai_lama, nilai_baru, aksi_dibatalkan="-"):
+    """Catat satu riwayat di akhir linked list. aksi_dibatalkan hanya terisi untuk aksi UNDO."""
+
     riwayat = {
         "no_urut": daftar_riwayat.jumlah + 1,
         "aksi": aksi,
@@ -74,19 +76,23 @@ def catat_riwayat(aksi, kode, nama, nilai_lama, nilai_baru):
         "nilai_lama": nilai_lama,
         "nilai_baru": nilai_baru,
         "waktu": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "aksi_dibatalkan": aksi_dibatalkan,
     }
     daftar_riwayat.insert_akhir(riwayat)
     print("Riwayat tercatat.")
 
 # ---------------------------------------------------------------- tampilan tabel
 def cetak_header():
-    print(f"{'No':<3} {'Waktu':<19} {'Aksi':<12} {'Kode':<15} "
+    print(f"{'No':<3} {'Waktu':<19} {'Aksi':<19} {'Kode':<15} "
           f"{'Nama Pelapor':<16} {'Nilai Lama':<24} Nilai Baru")
-    print("-" * 118)
+    print("-" * 125)
  
  
 def cetak_baris(r):
-    print(f"{r['no_urut']:<3} {r['waktu']:<19} {r['aksi']:<12} {r['kode_tiket']:<15} "
+    aksi = r["aksi"]
+    if aksi == "UNDO":
+        aksi = f"UNDO ({r['aksi_dibatalkan']})"
+    print(f"{r['no_urut']:<3} {r['waktu']:<19} {aksi:<19} {r['kode_tiket']:<15} "
           f"{r['nama_pelapor'][:16]:<16} {r['nilai_lama'][:24]:<24} {r['nilai_baru']}")
  
  
@@ -98,7 +104,7 @@ def tampilkan_riwayat():
         print("Belum ada riwayat.")
         return
     cetak_header()
-    tambah = ubah = hapus = total = 0
+    tambah = ubah = hapus = undo = total = 0
     for r in daftar_riwayat.telusuri():
         cetak_baris(r)
         total += 1
@@ -108,7 +114,9 @@ def tampilkan_riwayat():
             ubah += 1
         elif r["aksi"] == "HAPUS":
             hapus += 1
-    print(f"\nRingkasan: TAMBAH {tambah} | UBAH_STATUS {ubah} | HAPUS {hapus} | Total {total}")
+        elif r["aksi"] == "UNDO":
+            undo += 1
+    print(f"\nRingkasan: TAMBAH {tambah} | UBAH_STATUS {ubah} | HAPUS {hapus} | UNDO {undo} | Total {total}")
 
 # ---------------------------------------------------------------- R3
 def riwayat_per_tiket():
