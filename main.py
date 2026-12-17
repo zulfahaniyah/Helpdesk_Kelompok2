@@ -20,7 +20,9 @@ def main():
         "8": ("Riwayat Terbaru", riwayat_terbaru),
         "9": ("Undo Aksi Terakhir", undo_terakhir),
         "10": ("Lihat Aksi Terakhir", lihat_aksi_terakhir),
-
+        "11": ("Laporkan Masalah (Antrean)", laporkan_masalah),
+        "12": ("Catat Laporan Berikutnya jadi Tiket", catat_laporan_berikutnya),
+        "13": ("Lihat Antrean Laporan", lihat_antrean),
     }
     while True:
         garis("HELPDESK KAMPUS")
