@@ -28,48 +28,6 @@
     ]
   },
   {
-    "id": "HD-261218-39113",
-    "nama": "Bayu",
-    "nim": "250872",
-    "prodi": "Sistem Informasi",
-    "email": "250872@student.ac.id",
-    "kategori": "Akademik",
-    "deskripsi": "Dibully oleh salah satu mahasiswa",
-    "status": "Selesai",
-    "dibuat": "2026-12-18 09:15",
-    "balasan": [
-      {
-        "staf": "Rizki",
-        "pesan": "Silahkan datang ke ruangan dosen kaprodi",
-        "waktu": "2026-12-18 09:21"
-      }
-    ]
-  },
-  {
-    "id": "HD-261218-99414",
-    "nama": "Dimas Rahmat",
-    "nim": "250877",
-    "prodi": "Sistem Informasi",
-    "email": "250877",
-    "kategori": "Beasiswa",
-    "deskripsi": "Ingin mencari beasiswa",
-    "status": "Selesai",
-    "dibuat": "2026-12-18 09:17",
-    "balasan": []
-  },
-  {
-    "id": "HD-261218-35175",
-    "nama": "I Gede Putra",
-    "nim": "250878",
-    "prodi": "Teknik Mesin",
-    "email": "250878",
-    "kategori": "Perpustakaan & Fasilitas",
-    "deskripsi": "Cara mengganti buku yang hilang saat dipinjam",
-    "status": "Selesai",
-    "dibuat": "2026-12-18 09:18",
-    "balasan": []
-  },
-  {
     "id": "HD-261218-59584",
     "nama": "Adnan Prengki",
     "nim": "260888",
@@ -94,117 +52,55 @@
     "balasan": []
   },
   {
-    "id": "HD-261218-26479",
-    "nama": "Fatur Rahman",
-    "nim": "879879",
-    "prodi": "Teknik Mesin",
-    "email": "FaturRahman@gmail.com",
-    "kategori": "Keuangan",
-    "deskripsi": "Sistem pembayaran error",
-    "status": "Open",
-    "dibuat": "2026-12-18 09:34",
-    "balasan": []
-  },
-  {
-    "id": "HD-261218-32114",
-    "nama": "I Gede Bima",
-    "nim": "678631",
-    "prodi": "Teknik Sipil",
-    "email": "IGede678@student.ac.id",
-    "kategori": "Beasiswa",
-    "deskripsi": "Ingin mencari info beasiswa",
-    "status": "Diproses",
-    "dibuat": "2026-12-18 09:35",
-    "balasan": []
-  },
-  {
-    "id": "HD-261218-89209",
-    "nama": "Putri Laksana",
-    "nim": "256789",
-    "prodi": "Hukum",
-    "email": "PutriLaksana678@student.ac.id",
-    "kategori": "Perpustakaan & Fasilitas",
-    "deskripsi": "Ingin meminjam buku dengan jumlah yang lebih dari 1",
-    "status": "Selesai",
-    "dibuat": "2026-12-18 09:36",
-    "balasan": [
-      {
-        "staf": "yaya",
-        "pesan": "bisa saja",
-        "waktu": "2026-12-18 09:56"
-      }
-    ]
-  },
-  {
-    "id": "HD-261218-29098",
-    "nama": "Yoni Devan Adi Putra",
-    "nim": "250895",
-    "prodi": "Teknik Informatika",
-    "email": "YoniDevan895@student.ac.id",
-    "kategori": "Akun & Layanan Digital",
-    "deskripsi": "Lupa password akun student",
-    "status": "Selesai",
-    "dibuat": "2026-12-18 09:37",
-    "balasan": []
-  },
-  {
-    "id": "HD-261218-47281",
-    "nama": "riski",
-    "nim": "2222",
-    "prodi": "Teknik Mesin",
-    "email": "riski@student.ac.id",
+    "id": "TKT001",
+    "nama": "khanza",
+    "nim": "-",
+    "prodi": "-",
+    "email": "-",
     "kategori": "Akademik",
-    "deskripsi": "Ada matkul ngulang",
+    "prioritas": "Tinggi",
+    "deskripsi": "aplikasi tidak bisa dibuka",
     "status": "Open",
-    "dibuat": "2026-12-18 10:02",
+    "dibuat": "2026-12-18 19:33",
     "balasan": []
   },
   {
-    "id": "HD-261218-10414",
-    "nama": "Adi",
-    "nim": "3333",
-    "prodi": "Teknik Elektro",
-    "email": "Adi@student.ac.id",
-    "kategori": "Keuangan",
-    "deskripsi": "Error saat pembayaran UKT",
-    "status": "Open",
-    "dibuat": "2026-12-18 10:03",
-    "balasan": []
-  },
-  {
-    "id": "HD-261218-61652",
-    "nama": "Putra",
-    "nim": "4444",
-    "prodi": "Teknik Informatika",
-    "email": "Putra@student.ac.id",
-    "kategori": "Beasiswa",
-    "deskripsi": "Info Beasiswa",
-    "status": "Open",
-    "dibuat": "2026-12-18 10:04",
-    "balasan": []
-  },
-  {
-    "id": "HD-261218-42364",
-    "nama": "Yoni",
-    "nim": "6666",
-    "prodi": "Teknik Geodesi",
-    "email": "Yoni@student.ac.id",
-    "kategori": "Perpustakaan & Fasilitas",
-    "deskripsi": "Kipas di dalam perpustakaan rusak/mati",
-    "status": "Open",
-    "dibuat": "2026-12-18 10:04",
-    "balasan": []
-  },
-  {
-    "id": "HD-261218-89219",
-    "nama": "Devan",
-    "nim": "7777",
-    "prodi": "Teknik Pengairan",
-    "email": "Devan@student.ac.id",
+    "id": "TKT002",
+    "nama": "rinjani mahameru",
+    "nim": "-",
+    "prodi": "-",
+    "email": "-",
     "kategori": "Akun & Layanan Digital",
-    "deskripsi": "Lupa password akun student",
+    "prioritas": "Tinggi",
+    "deskripsi": "lupa password",
     "status": "Open",
-    "dibuat": "2026-12-18 10:05",
+    "dibuat": "2026-12-18 20:17",
+    "balasan": []
+  },
+  {
+    "id": "TKT003",
+    "nama": "jania ismia",
+    "nim": "-",
+    "prodi": "-",
+    "email": "-",
+    "kategori": "Perpustakaan & Fasilitas",
+    "prioritas": "Sedang",
+    "deskripsi": "wifi lowbat",
+    "status": "Open",
+    "dibuat": "2026-12-18 20:17",
+    "balasan": []
+  },
+  {
+    "id": "TKT004",
+    "nama": "kiluan hasibuan",
+    "nim": "-",
+    "prodi": "-",
+    "email": "-",
+    "kategori": "Akademik",
+    "prioritas": "Rendah",
+    "deskripsi": "ttd krs",
+    "status": "Open",
+    "dibuat": "2026-12-18 20:18",
     "balasan": []
   }
 ]

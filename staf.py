@@ -23,12 +23,26 @@ def mode_staf():
         garis("DAFTAR TIKET")
         if not tiket:
             print("Belum ada tiket.")
-        for i, t in enumerate(tiket, 1):
+        urutan_prioritas = {
+            "Tinggi": 1,
+            "Sedang": 2,
+            "Rendah": 3
+        }
+
+        tiket_urut = sorted(
+            enumerate(tiket),
+            key=lambda item: (
+                urutan_prioritas.get(item[1].get("prioritas", "Rendah"), 4),
+                item[0]
+            )
+        )
+
+        for i, (_, t) in enumerate(tiket_urut, 1):
             print(f"{i}. {t['id']} | {t['kategori']:<24} | {t['status']:<9} | {t['nama']}")
         pilih = input("\nPilih tiket (angka) atau Enter untuk keluar: ").strip()
         if not pilih.isdigit() or not 1 <= int(pilih) <= len(tiket):
             return
-        t = tiket[int(pilih) - 1]
+        t = tiket_urut[int(pilih) - 1][1]
         cetak_tiket(t)
 
         print("\n1. Balas tiket\n2. Ubah status\n3. Hapus tiket\n4. Kembali")
