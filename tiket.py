@@ -112,7 +112,7 @@ def hapus_tiket(daftar, t):
     if yakin != "y":
         print("Penghapusan dibatalkan.")
         return False
-    daftar.remove(t)
+  
     salinan = copy.deepcopy(t)
     posisi = hapus_inti(daftar, t)
     print("Tiket berhasil dihapus.")
