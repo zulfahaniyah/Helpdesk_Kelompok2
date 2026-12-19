@@ -139,5 +139,17 @@
     "status": "Diproses",
     "dibuat": "2026-12-19 10:04",
     "balasan": []
+  },
+  {
+    "id": "HD-261219-48516",
+    "nama": "diva awa",
+    "nim": "5409800007",
+    "prodi": "Teknik Mesin",
+    "email": "divaa@student.id",
+    "kategori": "Akademik",
+    "deskripsi": "jadwal uas belum dapat",
+    "status": "Diproses",
+    "dibuat": "2026-12-19 10:19",
+    "balasan": []
   }
 ]
