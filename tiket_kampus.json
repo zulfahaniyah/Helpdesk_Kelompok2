@@ -60,7 +60,7 @@
     "kategori": "Akademik",
     "prioritas": "Tinggi",
     "deskripsi": "aplikasi tidak bisa dibuka",
-    "status": "Open",
+    "status": "Selesai",
     "dibuat": "2026-12-18 19:33",
     "balasan": []
   },
@@ -73,7 +73,7 @@
     "kategori": "Akun & Layanan Digital",
     "prioritas": "Tinggi",
     "deskripsi": "lupa password",
-    "status": "Open",
+    "status": "Selesai",
     "dibuat": "2026-12-18 20:17",
     "balasan": []
   },
@@ -99,8 +99,45 @@
     "kategori": "Akademik",
     "prioritas": "Rendah",
     "deskripsi": "ttd krs",
-    "status": "Open",
+    "status": "Diproses",
     "dibuat": "2026-12-18 20:18",
+    "balasan": []
+  },
+  {
+    "id": "HD-261218-49055",
+    "nama": "hangaru wijaya",
+    "nim": "5409800094",
+    "prodi": "Teknik Sipil",
+    "email": "hangaru@student.id",
+    "kategori": "Akademik",
+    "deskripsi": "susahnya mencari dosen pembimbing",
+    "status": "Diproses",
+    "dibuat": "2026-12-18 21:06",
+    "balasan": []
+  },
+  {
+    "id": "TKT005",
+    "nama": "julian handoko",
+    "nim": "-",
+    "prodi": "-",
+    "email": "-",
+    "kategori": "Akademik",
+    "prioritas": "Tinggi",
+    "deskripsi": "nilai belum keluar sepenuhnya",
+    "status": "Diproses",
+    "dibuat": "2026-12-18 21:10",
+    "balasan": []
+  },
+  {
+    "id": "HD-261219-21209",
+    "nama": "malika bina",
+    "nim": "5409800099",
+    "prodi": "Pariwisata",
+    "email": "malika@student.id",
+    "kategori": "Beasiswa",
+    "deskripsi": "tidak ada info lanjutan",
+    "status": "Diproses",
+    "dibuat": "2026-12-19 10:04",
     "balasan": []
   }
 ]

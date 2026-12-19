@@ -1,11 +1,10 @@
-"""Fitur Mode Staf: lihat tiket, balas, dan ubah status."""
+"""Fitur Mode Staf: lihat tiket, balas, ubah status, dan hapus tiket."""
 
 from datetime import datetime
 
-from data_faq import STATUS
 from storage import muat_tiket, simpan_tiket
 from tampilan import garis
-from tiket import cetak_tiket, hapus_tiket
+from tiket import cetak_tiket, hapus_tiket, terapkan_status, ubah_status_tiket
 
 SANDI_STAF = "staf123"  # ganti sandi ini untuk produksi
 
@@ -42,13 +41,9 @@ def mode_staf():
                     "waktu": datetime.now().strftime("%Y-%m-%d %H:%M"),
                 })
                 if t["status"] == "Open":
-                    t["status"] = "Diproses"
+                    terapkan_status(t, "Diproses")
         elif aksi == "2":
-            for i, s in enumerate(STATUS, 1):
-                print(f"{i}. {s}")
-            s = input("Status baru (angka): ").strip()
-            if s.isdigit() and 1 <= int(s) <= len(STATUS):
-                t["status"] = STATUS[int(s) - 1]
+            ubah_status_tiket(t)
         elif aksi == "3":
             hapus_tiket(tiket, t)
         simpan_tiket(tiket)
